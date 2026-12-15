@@ -369,7 +369,7 @@ const GUEST_KEY = "senko_guest_id";
 function getGuestId() {
   let id = localStorage.getItem(GUEST_KEY);
 
-  if (!id) {
+  if (!id || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
     id = crypto.randomUUID();
     localStorage.setItem(GUEST_KEY, id);
   }
